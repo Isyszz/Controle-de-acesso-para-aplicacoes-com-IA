@@ -16,7 +16,7 @@
     "start:debug": "nest start --debug --watch --env-file .env",
     "start:prod": "node dist/main",
     "lint": "oxlint --type-aware src/ test/",
-    "test": "NODE_ENV=test CSRF_SECRET=test-secret-key vitest run",
+    "test": "vitest run",
     "test:watch": "NODE_ENV=test vitest",
     "test:cov": "NODE_ENV=test CSRF_SECRET=test-secret-key vitest run --coverage",
     "test:debug": "NODE_ENV=test CSRF_SECRET=test-secret-key vitest --inspect-brk --no-file-parallelism",

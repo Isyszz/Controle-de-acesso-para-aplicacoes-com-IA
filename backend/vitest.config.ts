@@ -18,5 +18,9 @@ export default defineConfig({
     root: './',
     include: ['**/*.spec.ts'],
     environment: 'node',
+    env: {
+      NODE_ENV: 'test',
+      CSRF_SECRET: 'test-secret-key',
+    },
   },
 });

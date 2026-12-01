@@ -43,7 +43,7 @@ function validateCsrfToken(
 
 function validateOrigin(origin: string | undefined): boolean {
   if (!FRONTEND_ORIGIN) {
-    return true;
+    return false;
   }
   return origin === FRONTEND_ORIGIN;
 }

@@ -73,7 +73,7 @@ describe('AuthController CSRF e Origin', () => {
   it('deve rejeitar logout sem token CSRF', async () => {
     const req = {
       cookies: { session: 'session-1' },
-      headers: {},
+      headers: { origin: 'http://localhost:5173' },
     } as any;
     const res = criarMockRes();
 
@@ -85,7 +85,10 @@ describe('AuthController CSRF e Origin', () => {
   it('deve rejeitar logout com token CSRF inválido', async () => {
     const req = {
       cookies: { session: 'session-1' },
-      headers: { 'x-csrf-token': 'token-invalido' },
+      headers: {
+        'x-csrf-token': 'token-invalido',
+        origin: 'http://localhost:5173',
+      },
     } as any;
     const res = criarMockRes();
 
@@ -97,7 +100,10 @@ describe('AuthController CSRF e Origin', () => {
   it('deve rejeitar refresh com token CSRF inválido', async () => {
     const req = {
       cookies: { session: 'session-1' },
-      headers: { 'x-csrf-token': 'token-invalido' },
+      headers: {
+        'x-csrf-token': 'token-invalido',
+        origin: 'http://localhost:5173',
+      },
     } as any;
     const res = criarMockRes();
 
